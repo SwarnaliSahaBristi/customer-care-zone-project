@@ -9,10 +9,10 @@ const Footer = () => {
   return (
     <footer className="text-white bg-black">
       <Container>
-        <div className="footer sm:footer-horizontal  flex p-10 justify-around">
+        <div className="footer sm:footer-horizontal  lg:flex flex-wrap p-10 justify-around">
           <div>
             <h6 className="text-xl font-bold">CS — Ticket System</h6>
-            <p className="w-[200px] h-[80px]">
+            <p className="w-[200px] lg:h-[80px] h-[170px]">
               Lorem Ipsum is simply dummy text of the printing and typesetting
               industry. Lorem Ipsum has been the industry's standard dummy text
               ever since the 1500s, when an unknown printer took a galley of
