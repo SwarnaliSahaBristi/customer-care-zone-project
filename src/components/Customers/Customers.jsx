@@ -1,11 +1,11 @@
-import React, { use } from "react";
-import greenCircle from "../../assets/Ellipse 22.png";
-// import yellowCircle from "../../assets/Ellipse 22 (1).png";
+import React, { use} from "react";
 import calendar from "../../assets/Vector (1).png";
 
-const Customers = ({ customerPromise }) => {
+const Customers = ({ customerPromise}) => {
   const customerData = use(customerPromise);
   console.log(customerData);
+
+  
 
   return (
     <div className="grid grid-cols-12 gap-6 max-w-[1200px] mx-auto mb-10">
@@ -16,17 +16,12 @@ const Customers = ({ customerPromise }) => {
         
         <div className="grid lg:grid-cols-2 gap-4">
             {customerData.map((customer) => (
-          <div className="card bg-base-100 card-xs shadow-lg px-3 py-2">
+          <div className="card bg-base-100 card-xs shadow-xl px-3 py-2">
             <div className="card-body">
               <div className="flex justify-between">
                 <h2 className="card-title">{customer.title}</h2>
                 <div className="flex justify-center items-center">
-                  <button className="btn bg-green-100 rounded-3xl">
-                    <img
-                      className="w-[15px] h-[15px]"
-                      src={greenCircle}
-                      alt=""
-                    />
+                  <button className={`btn rounded-3xl ${customer.status == 'Open' ? "bg-green-100" : "bg-[#F8F3B9]"}`}>
                     {customer.status}
                   </button>
                 </div>
@@ -35,7 +30,7 @@ const Customers = ({ customerPromise }) => {
               <div className="card-actions flex justify-between">
                 <div className="flex gap-3">
                   <p className="text-[13px]">{customer.id}</p>
-                  <p className="text-red-500 font-semibold">{customer.priority}</p>
+                  <span className={`font-semibold ${customer.priority== 'HIGH PRIORITY' ? "text-red-500" : customer.priority== 'MEDIUM PRIORITY' ? "text-[#FEBB0C]" : "text-[#02A53B]"}`}>{customer.priority}</span>
                 </div>
                 <div className="flex gap-3">
                   <p className="text-[13px]">{customer.customer}</p>
@@ -56,6 +51,7 @@ const Customers = ({ customerPromise }) => {
       {/* task status */}
       <div className="col-span-12 md:col-span-3 bg-amber-300">
         <h2 className="font-bold text-2xl">Task Status</h2>
+        
       </div>
     </div>
   );

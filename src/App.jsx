@@ -1,10 +1,10 @@
 import Footer from "./components/Footer/Footer";
-import Navbar from "./components/Navbar/Navbar";
 
 import "./App.css";
 import PendingSubmit from "./components/PendingSubmit/PendingSubmit";
 import Customers from "./components/Customers/Customers";
-import { Suspense } from "react";
+import { Suspense} from "react";
+import Navbar from "./components/Navbar/Navbar";
 
 
 const fetchCustomers = async () =>{
@@ -14,6 +14,7 @@ const fetchCustomers = async () =>{
 
 function App() {
   const customerPromise = fetchCustomers();
+
   return (
     <>
       <Navbar></Navbar>

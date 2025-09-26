@@ -1,9 +1,8 @@
 import React from "react";
-import Container from "../Container/Container";
 
 const Navbar = () => {
   return (
-    <Container>
+
       <div className="navbar bg-base-100 shadow-sm">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -56,7 +55,6 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-    </Container>
   );
 };
 

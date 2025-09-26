@@ -3,12 +3,11 @@ import twitterImg from "../../assets/fi_5969020.png";
 import instaImg from "../../assets/fi_145807.png";
 import facebookImg from "../../assets/Group.png";
 import supportImg from "../../assets/Vector.png";
-import Container from "../Container/Container";
 
 const Footer = () => {
   return (
     <footer className="text-white bg-black">
-      <Container>
+
         <div className="footer sm:footer-horizontal  lg:flex flex-wrap p-10 justify-around">
           <div>
             <h6 className="text-xl font-bold">CS — Ticket System</h6>
@@ -60,7 +59,6 @@ const Footer = () => {
         <div className="text-center p-10">
           <p>© 2025 CS — Ticket System. All rights reserved.</p>
         </div>
-      </Container>
     </footer>
   );
 };
