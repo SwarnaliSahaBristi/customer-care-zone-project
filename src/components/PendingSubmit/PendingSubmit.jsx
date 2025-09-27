@@ -1,9 +1,11 @@
 
 
-const PendingSubmit = ({customerData}) => {
-    console.log(customerData)
+const PendingSubmit = ({inProgress}) => {
+    console.log(inProgress)
     return (
-        <div className="grid lg:grid-cols-2 grid-cols-1 gap-[20px] my-[50px] max-w-[1200px] mx-auto">
+        
+        <div className="bg-slate-100 p-4">
+            <div className="grid lg:grid-cols-2 grid-cols-1 gap-[20px] my-[50px] max-w-[1200px] mx-auto">
         <div className="rounded-md p-7 text-white h-[250px] flex flex-col items-center justify-center bg-gradient-to-r from-[#632EE3] to-[#9F62F2]">
           <h2 className="text-[35px] font-bold">In-Progress</h2>
           <p className="font-semibold text-[26px]">0</p>
@@ -14,6 +16,8 @@ const PendingSubmit = ({customerData}) => {
           <p className="font-semibold text-[26px]">0</p>
         </div>
       </div>
+        </div>
+        
     );
 };
 

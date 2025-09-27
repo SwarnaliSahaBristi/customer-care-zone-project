@@ -1,14 +1,21 @@
-import React, { use} from "react";
+import React, { use, useEffect} from "react";
 import calendar from "../../assets/Vector (1).png";
+import { toast } from "react-toastify";
 
-const Customers = ({ customerPromise}) => {
+const Customers = ({ customerPromise,inProgress,setInProgress }) => {
   const customerData = use(customerPromise);
-  console.log(customerData);
+//   console.log(customerData);
+    const handleCardClick = (customer) => {
+    toast(`Customer Card Clicked! ${customer.id}, ${customer.title}`);
+};
 
-  
+    useEffect(() => {
+    setInProgress(customerData);
+  }, []);
 
   return (
-    <div className="grid grid-cols-12 gap-6 max-w-[1200px] mx-auto mb-10">
+    <div className="bg-slate-100">
+        <div className="grid grid-cols-12 gap-6 max-w-[1200px] mx-auto">
       {/* customer tickets */}
       <div className="col-span-12 md:col-span-9">
         <h2 className="font-bold text-2xl">Customer Tickets</h2>
@@ -16,7 +23,7 @@ const Customers = ({ customerPromise}) => {
         
         <div className="grid lg:grid-cols-2 gap-4">
             {customerData.map((customer) => (
-          <div className="card bg-base-100 card-xs shadow-xl px-3 py-2">
+          <div key={customer.id} className="card bg-base-100 card-xs shadow-xl px-3 py-2" onClick={()=>{handleCardClick(customer)}}>
             <div className="card-body">
               <div className="flex justify-between">
                 <h2 className="card-title">{customer.title}</h2>
@@ -49,10 +56,19 @@ const Customers = ({ customerPromise}) => {
       </div>
 
       {/* task status */}
-      <div className="col-span-12 md:col-span-3 bg-amber-300">
+      <aside className="col-span-12 md:col-span-3">
         <h2 className="font-bold text-2xl">Task Status</h2>
+
+        {
+            inProgress.map(customer=> <div className="bg-white p-4 rounded-lg">
+            <h2 className="font-semibold text-lg text-center">{customer.title}</h2>
+            <button className="btn text-white bg-green-500 btn-block">Complete</button>
+        </div>)
+        }
         
-      </div>
+      </aside>
+      
+    </div>
     </div>
   );
 };
