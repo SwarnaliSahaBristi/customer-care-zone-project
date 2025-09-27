@@ -1,16 +1,11 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+What is JSX, and why is it used?
+ans:JSX stands for Javascript XML.
+JSX, or JavaScript XML, is primarily used in React to simplify the process of building user interfaces.
+What is the difference between State and Props?
+ans:State is managed within a component and can be changed, while props are passed into a component from a parent and are immutable.
+What is the useState hook, and how does it work?
+ans:The useState hook is a React feature that allows functional components to manage state, which is data that can change over time. It works by returning an array with two values: the current state variable and a function to update it. When the update function is called, it changes the state and triggers a re-render of the component to display the new value.
+How can you share state between components in React?
+ans:Sharing state between components in React can be achieved through several methods, depending on the relationship between the components and the complexity of the state such as Lifting Up etc.
+How is event handling done in React?
+ans:Event handling in React is performed using a synthetic event system that wraps the browser's native event system, ensuring cross-browser consistency and providing performance optimizations.
