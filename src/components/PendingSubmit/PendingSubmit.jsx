@@ -1,7 +1,7 @@
 
 
-const PendingSubmit = ({inProgress}) => {
-    console.log(inProgress)
+const PendingSubmit = () => {
+    console.log()
     return (
         
         <div className="bg-slate-100 p-4">

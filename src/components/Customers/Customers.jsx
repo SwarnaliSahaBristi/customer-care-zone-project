@@ -1,21 +1,21 @@
-import React, { use, useEffect} from "react";
+import React, { use, useState} from "react";
 import calendar from "../../assets/Vector (1).png";
 import { toast } from "react-toastify";
 
-const Customers = ({ customerPromise,inProgress,setInProgress }) => {
+const Customers = ({ customerPromise }) => {
   const customerData = use(customerPromise);
 //   console.log(customerData);
+    const [inProgress,setInProgress] = useState([])
     const handleCardClick = (customer) => {
+      const newProgress = [...inProgress,customer]
+      setInProgress(newProgress)
     toast(`Customer Card Clicked! ${customer.id}, ${customer.title}`);
-};
 
-    useEffect(() => {
-    setInProgress(customerData);
-  }, []);
+};
 
   return (
     <div className="bg-slate-100">
-        <div className="grid grid-cols-12 gap-6 max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1200px] mx-auto">
       {/* customer tickets */}
       <div className="col-span-12 md:col-span-9">
         <h2 className="font-bold text-2xl">Customer Tickets</h2>
@@ -58,13 +58,10 @@ const Customers = ({ customerPromise,inProgress,setInProgress }) => {
       {/* task status */}
       <aside className="col-span-12 md:col-span-3">
         <h2 className="font-bold text-2xl">Task Status</h2>
-
-        {
-            inProgress.map(customer=> <div className="bg-white p-4 rounded-lg">
-            <h2 className="font-semibold text-lg text-center">{customer.title}</h2>
-            <button className="btn text-white bg-green-500 btn-block">Complete</button>
-        </div>)
-        }
+          <div className="shadow p-10"></div>
+        <h2 className="font-bold text-2xl">Resolved Task</h2>
+          <div className="shadow p-10"></div>
+        
         
       </aside>
       
